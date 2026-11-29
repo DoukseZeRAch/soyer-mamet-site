@@ -99,7 +99,7 @@ test("les réponses ressemblant à des formules restent du texte", () => {
   assert.ok(app.rows["Équipe"][1].includes("'" + data.answers.q_nom));
 });
 
-function client(fetchImpl, endpoint = "https://script.google.com/macros/s/test-deployment/exec") {
+function client(fetchImpl, endpoint = "https://script.google.com/macros/s/test-deployment/exec", options = {}) {
   const elements = {};
   for (const id of ["btnSend", "sentMsg", "sendErrMsg", "q_nom", "q_departement", "q_sinistres"]) elements[id] = { value: "", style: {}, disabled: false, textContent: "" };
   elements.q_nom.value = "Test";
@@ -111,7 +111,9 @@ function client(fetchImpl, endpoint = "https://script.google.com/macros/s/test-d
     document: { getElementById: id => elements[id], querySelectorAll: () => [] },
     sessionStorage: { getItem: () => null, setItem() {} },
     crypto: { randomUUID: () => "id-" + (++sequence) },
-    AbortController, setTimeout, clearTimeout, TypeError, SyntaxError,
+    AbortController,
+    setTimeout: (callback, delay) => setTimeout(callback, delay === 1000 ? 0 : options.fastTimeout ? 5 : delay),
+    clearTimeout, TypeError, SyntaxError,
     fetch: fetchImpl
   });
   vm.runInContext(clientSource, context);
@@ -127,24 +129,85 @@ test("le navigateur n'annonce pas de succès sans endpoint configuré", async ()
   assert.equal(page.elements.btnSend.disabled, false);
 });
 
-test("le navigateur exige un accusé correspondant et réutilise l'identifiant après une erreur réseau", async () => {
+test("une confirmation perdue déclenche une vérification automatique avec le même envoi", async () => {
   const requests = [];
   const page = client(async (url, init) => {
     requests.push(JSON.parse(init.body));
     assert.equal(init.headers["Content-Type"], "text/plain;charset=utf-8");
     if (requests.length === 1) throw new TypeError("network");
-    return { ok: true, json: async () => ({ ok: true, id: requests.at(-1).id }) };
+    return { ok: true, json: async () => ({ ok: true, id: requests.at(-1).id, duplicate: true }) };
   });
   await page.send();
-  assert.equal(page.elements.sentMsg.style.display, "none");
-  await page.send();
-  assert.equal(requests[0].id, requests[1].id);
+  assert.equal(requests.length, 2);
+  assert.deepEqual(requests[0], requests[1]);
   assert.equal(requests[0].answers.q_sinistres, undefined);
   assert.equal(page.elements.sentMsg.style.display, "block");
+  assert.equal(page.elements.sendErrMsg.style.display, "none");
   assert.equal(page.elements.btnSend.disabled, true);
   page.elements.q_nom.value = "Autre personne";
   await page.send();
   assert.notEqual(requests[1].id, requests[2].id);
+});
+
+test("un délai de confirmation dépassé est retenté avec un nouveau signal et le même identifiant", async () => {
+  const requests = [];
+  const signals = [];
+  const page = client(async (url, init) => {
+    requests.push(JSON.parse(init.body));
+    signals.push(init.signal);
+    if (requests.length === 1) {
+      return new Promise((resolve, reject) => {
+        init.signal.addEventListener("abort", () => reject(Object.assign(new Error("timeout"), { name: "AbortError" })));
+      });
+    }
+    return { ok: true, json: async () => ({ ok: true, id: requests[1].id, duplicate: true }) };
+  }, undefined, { fastTimeout: true });
+  await page.send();
+  assert.equal(requests.length, 2);
+  assert.deepEqual(requests[0], requests[1]);
+  assert.notEqual(signals[0], signals[1]);
+  assert.equal(signals[0].aborted, true);
+  assert.equal(signals[1].aborted, false);
+  assert.equal(page.elements.sentMsg.style.display, "block");
+});
+
+test("après trois confirmations perdues, le message reste incertain et une vérification manuelle garde le même identifiant", async () => {
+  const requests = [];
+  const page = client(async (url, init) => {
+    requests.push(JSON.parse(init.body));
+    if (requests.length <= 3) throw new TypeError("network");
+    return { ok: true, json: async () => ({ ok: true, id: requests[3].id, duplicate: true }) };
+  });
+  await page.send();
+  assert.equal(requests.length, 3);
+  assert.equal(page.elements.sentMsg.style.display, "none");
+  assert.match(page.elements.sendErrMsg.textContent, /peuvent déjà être enregistrées/);
+  assert.equal(page.elements.btnSend.textContent, "Vérifier la réception");
+  assert.equal(page.elements.btnSend.disabled, false);
+  await page.send();
+  assert.equal(requests.length, 4);
+  assert.ok(requests.every(request => request.id === requests[0].id));
+  assert.equal(page.elements.sentMsg.style.display, "block");
+  assert.equal(page.elements.sendErrMsg.style.display, "none");
+});
+
+test("les erreurs temporaires de Google sont retentées mais un refus explicite ne l'est pas", async () => {
+  for (const status of [404, 408, 429, 503]) {
+    let calls = 0;
+    const page = client(async (url, init) => {
+      calls++;
+      return calls === 1 ? { ok: false, status } : { ok: true, json: async () => ({ ok: true, id: JSON.parse(init.body).id }) };
+    });
+    await page.send();
+    assert.equal(calls, 2);
+    assert.equal(page.elements.sentMsg.style.display, "block");
+  }
+  let calls = 0;
+  const page = client(async () => { calls++; return { ok: true, json: async () => ({ ok: false, error: "Nom requis." }) }; });
+  await page.send();
+  assert.equal(calls, 1);
+  assert.equal(page.elements.sendErrMsg.textContent, "Nom requis.");
+  assert.equal(page.elements.sentMsg.style.display, "none");
 });
 
 test("les erreurs HTTP, serveur, JSON et les faux accusés restent des échecs", async () => {

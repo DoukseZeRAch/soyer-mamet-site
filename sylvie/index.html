@@ -433,21 +433,21 @@
 
       <div class="nav-row">
         <button type="button" class="btn-secondary" onclick="prevStep(5)">Précédent</button>
-        <button type="button" class="btn-primary" onclick="showSummary()">Envoyer mes réponses par e-mail →</button>
+        <button type="button" class="btn-primary" onclick="showSummary()">Vérifier mes réponses →</button>
       </div>
     </div>
 
     <!-- SUMMARY -->
     <div class="step" data-step="6">
       <div class="card">
-        <span class="badge">Terminé</span>
-        <h2>Voici ton r?sum?</h2>
-        <p class="sub">Vérifie le résumé ci-dessous puis clique sur "Envoyer mes réponses par e-mail" — il part directement.</p>
+        <span class="badge">Vérification</span>
+        <h2>Voici ton résumé</h2>
+        <p class="sub">Vérifie le résumé ci-dessous puis clique sur « Envoyer mes réponses » pour le transmettre à l’équipe projet.</p>
         <div class="note-box">Les réponses restent aussi enregistrées automatiquement dans ce navigateur tant que tu ne vides pas le cache.</div>
         <div id="summaryBox"></div>
         <div class="nav-row" style="margin-top:14px; flex-wrap:wrap;">
           <button type="button" class="btn-secondary" onclick="prevStep(6)">Revenir en arrière</button>
-          <button type="button" class="btn-primary" id="btnSend" onclick="sendSummary()">Envoyer mes réponses par e-mail</button>
+          <button type="button" class="btn-primary" id="btnSend" onclick="sendSummary()">Envoyer mes réponses</button>
           <button type="button" class="btn-secondary" onclick="copySummary()">Copier le résumé</button>
         </div>
         <div class="copied-msg" id="copiedMsg">Copié dans le presse-papiers ✓</div>

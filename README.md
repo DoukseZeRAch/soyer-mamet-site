@@ -47,7 +47,7 @@ Ces adresses ne deviennent actives qu'après un déploiement réussi. Le workflo
 
 - Ouvrir chaque questionnaire depuis GitHub Pages, remplir une réponse clairement nommée « TEST », vérifier le résumé puis envoyer.
 - Vérifier la présence d'une ligne dans le bon onglet et, si activé, la réception du mail.
-- Réessayer après une coupure réseau avec les mêmes réponses : l'identifiant conservé dans l'onglet du navigateur évite un double enregistrement.
+- Si la confirmation Google est perdue ou trop lente, le site effectue jusqu'à trois tentatives avec le même identifiant et les mêmes réponses. Le serveur retourne la réception existante sans ajouter de ligne ni renvoyer de mail. Après ces tentatives, le bouton « Vérifier la réception » permet de réessayer ; le message indique que les réponses peuvent déjà être enregistrées.
 - Le navigateur doit afficher « Réponses reçues » seulement après confirmation JSON du serveur. Ne pas remplacer l'envoi par `mode: "no-cors"`, qui masque cette confirmation.
 
 Les tests automatisés utilisent des simulations de Google Sheets et MailApp. Ils ne remplacent pas cet essai réel après déploiement.
