@@ -29,6 +29,15 @@
     padding:28px 20px 24px;
     text-align:center;
   }
+  .page-nav{max-width:720px;margin:0 auto 20px;text-align:left;}
+  .back-link{
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:8px 14px;border:1px solid rgba(255,255,255,.45);border-radius:8px;
+    color:#fff;background:rgba(255,255,255,.08);
+    font-size:14px;text-decoration:none;
+  }
+  .back-link:hover{background:rgba(255,255,255,.18);}
+  .back-link:focus-visible{outline:3px solid var(--gold);outline-offset:4px;}
   header h1{
     margin:0 0 6px;
     font-size:1.4rem;
@@ -230,6 +239,9 @@
 <body>
 
 <header>
+  <nav class="page-nav" aria-label="Navigation principale">
+    <a class="back-link" href="../">← Retour à l’accueil</a>
+  </nav>
   <h1>Digitalisation du cabinet — Questionnaire Sylvie</h1>
   <p>Vue d'ensemble et accès transversal aux documents du cabinet</p>
 </header>

@@ -32,6 +32,15 @@
     padding:48px 24px 40px;
     text-align:center;
   }
+  .page-nav{max-width:780px;margin:0 auto 20px;text-align:left;}
+  .back-link{
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:8px 14px;border:1px solid rgba(255,255,255,.45);border-radius:8px;
+    color:#fff;background:rgba(255,255,255,.08);
+    font-family:Helvetica,Arial,sans-serif;font-size:14px;text-decoration:none;
+  }
+  .back-link:hover{background:rgba(255,255,255,.18);}
+  .back-link:focus-visible{outline:3px solid var(--gold-light);outline-offset:4px;}
   header.hero .brand{
     font-size:13px;
     letter-spacing:.14em;
@@ -259,6 +268,9 @@
 <body>
 
 <header class="hero">
+  <nav class="page-nav" aria-label="Navigation principale">
+    <a class="back-link" href="../">← Retour à l’accueil</a>
+  </nav>
   <div class="brand">Soyer &amp; Mamet &amp; You — depuis 1899</div>
   <h1>Questionnaire interne de digitalisation</h1>
   <p>Ce court questionnaire nous aide à comprendre, département par département, comment vous travaillez aujourd'hui — pour que le futur site et les futurs outils vous fassent gagner du temps sans rien changer à la qualité du conseil que vous apportez.</p>
