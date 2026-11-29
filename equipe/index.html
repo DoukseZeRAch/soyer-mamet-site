@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soyer & Mamet & You — Questionnaire interne</title>
+<style>
+  :root{
+    --navy:#0f2742;
+    --navy-light:#1c3a5e;
+    --gold:#b08d3f;
+    --gold-light:#d8bf86;
+    --cream:#faf7f1;
+    --ink:#20242b;
+    --muted:#6b7280;
+    --line:#e3dfd5;
+    --ok:#2f7a4f;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Georgia","Iowan Old Style",serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 24px 80px;}
+  header.hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);
+    color:#fff;
+    padding:48px 24px 40px;
+    text-align:center;
+  }
+  header.hero .brand{
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin-bottom:10px;
+  }
+  header.hero h1{
+    font-size:28px;
+    margin:0 0 10px;
+    font-weight:400;
+  }
+  header.hero p{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:14.5px;
+    color:#d9e2ec;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .progress-bar{
+    position:sticky;top:0;z-index:20;
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    padding:10px 24px;
+    font-family:Helvetica,Arial,sans-serif;
+  }
+  .progress-track{
+    max-width:780px;margin:0 auto;
+    height:6px;background:#eee7d8;border-radius:4px;overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;background:linear-gradient(90deg,var(--gold),var(--navy));
+    width:0%;transition:width .3s ease;
+  }
+  .progress-label{
+    max-width:780px;margin:6px auto 0;
+    font-size:11.5px;color:var(--muted);text-align:right;
+  }
+  section.card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 28px 24px;
+    margin-top:28px;
+    box-shadow:0 1px 3px rgba(15,39,66,.05);
+  }
+  section.card h2{
+    font-size:18px;
+    margin:0 0 4px;
+    color:var(--navy);
+    font-weight:600;
+  }
+  section.card .step-no{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+  }
+  section.card .hint{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:13px;
+    color:var(--muted);
+    margin:4px 0 20px;
+  }
+  .field{margin-bottom:18px;}
+  .field label.main{
+    display:block;
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .field .sub{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:6px;
+    display:block;
+  }
+  input[type="text"],input[type="number"],select,textarea{
+    width:100%;
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:14px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:7px;
+    background:#fdfcfa;
+    color:var(--ink);
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(176,141,63,.15);
+  }
+  textarea{resize:vertical;min-height:70px;}
+  .choices{display:flex;flex-wrap:wrap;gap:8px;}
+  .choice{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:13px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:7px 14px;
+    cursor:pointer;
+    background:#fff;
+    user-select:none;
+    transition:all .15s ease;
+  }
+  .choice input{display:none;}
+  .choice.on{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:#fff;
+  }
+  .scale{
+    display:flex;gap:6px;align-items:center;
+    font-family:Helvetica,Arial,sans-serif;
+  }
+  .scale-opt{
+    flex:1;
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:7px;
+    padding:10px 4px;
+    cursor:pointer;
+    font-size:13px;
+    background:#fff;
+  }
+  .scale-opt.on{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#fff;
+    font-weight:700;
+  }
+  .scale-labels{
+    display:flex;justify-content:space-between;
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:11px;color:var(--muted);
+    margin-top:4px;
+  }
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:560px){.row2{grid-template-columns:1fr;}}
+  .dept-only{display:none;}
+  .dept-only.show{display:block;}
+  button.primary{
+    font-family:Helvetica,Arial,sans-serif;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:13px 26px;
+    border-radius:8px;
+    font-size:14.5px;
+    font-weight:600;
+    cursor:pointer;
+    letter-spacing:.01em;
+  }
+  button.primary:hover{background:var(--navy-light);}
+  button.ghost{
+    font-family:Helvetica,Arial,sans-serif;
+    background:#fff;
+    color:var(--navy);
+    border:1px solid var(--navy);
+    padding:12px 22px;
+    border-radius:8px;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .actions{display:flex;gap:12px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap;}
+  #summaryView{display:none;}
+  #summaryView.show{display:block;}
+  #formView.hide{display:none;}
+  .summary-box{
+    background:var(--navy);
+    color:#e8edf3;
+    border-radius:var(--radius);
+    padding:24px;
+    margin-top:20px;
+  }
+  .summary-box h2{color:#fff;margin-top:0;font-size:18px;}
+  textarea#summaryText{
+    width:100%;min-height:360px;
+    background:#0b1d33;
+    color:#dce6f0;
+    border:1px solid #2a4360;
+    border-radius:8px;
+    padding:16px;
+    font-family:"SFMono-Regular",Consolas,monospace;
+    font-size:12.5px;
+    line-height:1.6;
+  }
+  .copied-msg{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:13px;color:var(--ok);
+    margin-top:10px;display:none;
+  }
+  .copied-msg.show{display:inline-block;}
+  .note{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--muted);
+    background:#fbf4e6;
+    border:1px solid #ecdcb4;
+    border-radius:8px;
+    padding:12px 14px;
+    margin-top:16px;
+  }
+  .required::after{content:" *";color:var(--gold);}
+  footer.sig{
+    text-align:center;
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:36px;
+  }
+  .draft-pill{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:11.5px;
+    color:var(--muted);
+    text-align:center;
+    margin-top:6px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">Soyer &amp; Mamet &amp; You — depuis 1899</div>
+  <h1>Questionnaire interne de digitalisation</h1>
+  <p>Ce court questionnaire nous aide à comprendre, département par département, comment vous travaillez aujourd'hui — pour que le futur site et les futurs outils vous fassent gagner du temps sans rien changer à la qualité du conseil que vous apportez.</p>
+</header>
+
+<div class="progress-bar">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 % complété</div>
+</div>
+
+<div class="wrap" id="formView">
+
+  <section class="card">
+    <div class="step-no">Étape 1</div>
+    <h2>Vous et votre rôle</h2>
+    <p class="hint">Quelques repères pour situer vos réponses dans l'organisation du cabinet.</p>
+
+    <div class="row2">
+      <div class="field">
+        <label class="main required">Prénom et nom</label>
+        <input type="text" id="q_nom" placeholder="ex. Aurélien Wasterlain">
+      </div>
+      <div class="field">
+        <label class="main required">Département</label>
+        <select id="q_departement">
+          <option value="">— Choisir —</option>
+          <option>Vie &amp; Crédits</option>
+          <option>IARD (Retail &amp; PME)</option>
+          <option>IARD Corporate</option>
+          <option>Sinistres</option>
+          <option>Support &amp; Finance (RH, Office, Comptabilité)</option>
+          <option>Commercial / Expert indépendant</option>
+          <option>Direction</option>
+          <option>Autre</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label class="main">Fonction / intitulé de poste</label>
+        <input type="text" id="q_fonction" placeholder="ex. Gestionnaire sinistres, Collaboratrice secrétariat...">
+      </div>
+      <div class="field">
+        <label class="main">Ancienneté dans le cabinet</label>
+        <select id="q_anciennete">
+          <option value="">— Choisir —</option>
+          <option>Moins d'1 an</option>
+          <option>1 à 5 ans</option>
+          <option>5 à 15 ans</option>
+          <option>Plus de 15 ans</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step-no">Étape 2</div>
+    <h2>Vos clients et vos dossiers</h2>
+    <p class="hint">Pour cartographier le parcours client par ligne de métier.</p>
+
+    <div class="field">
+      <label class="main">Quel type de clients traitez-vous principalement ?</label>
+      <div class="choices" data-group="q_clients">
+        <label class="choice"><input type="checkbox" value="Particuliers">Particuliers</label>
+        <label class="choice"><input type="checkbox" value="Indépendants">Indépendants</label>
+        <label class="choice"><input type="checkbox" value="PME">PME</label>
+        <label class="choice"><input type="checkbox" value="Corporate / grandes entreprises">Corporate / grandes entreprises</label>
+        <label class="choice"><input type="checkbox" value="Cadres / classe A+">Cadres / classe A+</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="main">Nombre approximatif de dossiers ou demandes que vous traitez par mois</label>
+      <select id="q_volume">
+        <option value="">— Choisir —</option>
+        <option>Moins de 10</option>
+        <option>10 à 30</option>
+        <option>30 à 80</option>
+        <option>Plus de 80</option>
+        <option>Variable / difficile à estimer</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="main">Quels types de risques ou produits gérez-vous le plus souvent ?</label>
+      <textarea id="q_produits" placeholder="ex. auto, habitation, RC professionnelle, assurance groupe, épargne pension, crédit hypothécaire..."></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step-no">Étape 3</div>
+    <h2>Votre façon de travailler aujourd'hui</h2>
+    <p class="hint">Aucun jugement ici — l'objectif est de voir précisément ce qui existe avant de proposer quoi que ce soit.</p>
+
+    <div class="field">
+      <label class="main">Quels outils utilisez-vous au quotidien pour gérer un dossier ?</label>
+      <div class="choices" data-group="q_outils">
+        <label class="choice"><input type="checkbox" value="E-mail">E-mail</label>
+        <label class="choice"><input type="checkbox" value="Excel / fichiers partagés">Excel / fichiers partagés</label>
+        <label class="choice"><input type="checkbox" value="Logiciel de courtage (gestion)">Logiciel de courtage (gestion)</label>
+        <label class="choice"><input type="checkbox" value="MyBroker / My e-GOR">MyBroker / My e-GOR</label>
+        <label class="choice"><input type="checkbox" value="Portails des assureurs (extranets)">Portails des assureurs (extranets)</label>
+        <label class="choice"><input type="checkbox" value="Papier / classeurs physiques">Papier / classeurs physiques</label>
+        <label class="choice"><input type="checkbox" value="Téléphone">Téléphone</label>
+        <label class="choice"><input type="checkbox" value="Autre">Autre</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="main">Décrivez brièvement les grandes étapes d'un dossier type, de la prise de contact jusqu'à la clôture</label>
+      <textarea id="q_etapes" placeholder="ex. premier contact téléphonique → collecte des documents → demande de devis aux assureurs → comparaison → présentation au client → souscription → classement du dossier..." style="min-height:110px;"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="main">Quelles tâches vous prennent le plus de temps, ou reviennent de façon répétitive ?</label>
+      <textarea id="q_repetitif" placeholder="ex. relancer les clients pour des documents manquants, ressaisir les mêmes informations dans plusieurs outils, rédiger les mêmes e-mails de confirmation..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="main">Quelles erreurs ou oublis reviennent le plus souvent (vous ou vos collègues) ?</label>
+      <textarea id="q_erreurs" placeholder="ex. échéance de renouvellement oubliée, document manquant découvert trop tard..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="main">Quand vous recevez un document d'un client (par e-mail, en main propre, par courrier...), que faites-vous ensuite, étape par étape, jusqu'à son classement définitif ?</label>
+      <textarea id="q_flux_document" placeholder="ex. je le télécharge, je le renomme, je le dépose dans le dossier client sur le Drive, je l'indique dans BRIO..." style="min-height:90px;"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="main">Un dossier passe-t-il par plusieurs personnes avant d'être finalisé ? Si oui, comment se fait le passage de relais ?</label>
+      <textarea id="q_flux_relais" placeholder="ex. je transmets par e-mail à ma collègue, on en parle oralement, c'est noté dans un tableau partagé..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="main">Comment savez-vous où en est un dossier à un instant donné ?</label>
+      <div class="choices" data-group="q_flux_suivi">
+        <label class="choice"><input type="checkbox" value="Tableau ou fichier de suivi partagé">Tableau ou fichier de suivi partagé</label>
+        <label class="choice"><input type="checkbox" value="Statut dans BRIO">Statut dans BRIO</label>
+        <label class="choice"><input type="checkbox" value="Ma boîte mail (dossiers, drapeaux...)">Ma boîte mail (dossiers, drapeaux...)</label>
+        <label class="choice"><input type="checkbox" value="Je m'en souviens / notes personnelles">Je m'en souviens / notes personnelles</label>
+        <label class="choice"><input type="checkbox" value="Autre">Autre</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="main">Si vous êtes absent(e) (congé, maladie), un collègue peut-il reprendre facilement un de vos dossiers en cours ? Pourquoi ?</label>
+      <textarea id="q_flux_absence" placeholder="ex. oui si tout est dans BRIO et le Drive, non si j'ai des infos seulement dans ma tête ou mes mails..."></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step-no">Étape 3 bis</div>
+    <h2>Votre usage de BRIO au quotidien</h2>
+    <p class="hint">Pour comprendre comment BRIO est réellement utilisé dans votre travail de tous les jours.</p>
+
+    <div class="field">
+      <label class="main">Quelles fonctions de BRIO utilisez-vous le plus dans votre travail quotidien ?</label>
+      <textarea id="q_brio_fonctions" placeholder="ex. recherche de police, encodage de sinistre, gestion des intervenants, quittancement..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="main">Trouvez-vous l'interface de BRIO facile à utiliser ?</label>
+      <div class="choices" data-group="q_brio_facilite">
+        <label class="choice"><input type="checkbox" value="Oui, plutôt facile">Oui, plutôt facile</label>
+        <label class="choice"><input type="checkbox" value="Mitigé">Mitigé</label>
+        <label class="choice"><input type="checkbox" value="Non, plutôt difficile">Non, plutôt difficile</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="main">Pourquoi ? (ce qui fonctionne bien, ce qui est lourd ou peu intuitif)</label>
+      <textarea id="q_brio_facilite_pourquoi" placeholder="ex. trop de clics pour retrouver un dossier, écrans surchargés, lenteur, au contraire très efficace une fois qu'on connaît les raccourcis..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="main">À quel moment du dossier encodez-vous les informations dans BRIO ?</label>
+      <div class="choices" data-group="q_brio_moment">
+        <label class="choice"><input type="checkbox" value="Dès le premier contact">Dès le premier contact</label>
+        <label class="choice"><input type="checkbox" value="Seulement à la souscription">Seulement à la souscription</label>
+        <label class="choice"><input type="checkbox" value="En fin de dossier, après coup">En fin de dossier, après coup</label>
+        <label class="choice"><input type="checkbox" value="Variable selon les cas">Variable selon les cas</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="main">Travaillez-vous en parallèle dans BRIO et ailleurs (Drive, Excel, papier) pour un même dossier ? Comment évitez-vous les doublons ou incohérences entre les deux ?</label>
+      <textarea id="q_brio_parallele" placeholder="ex. je mets les documents sur le Drive et je note juste la référence dans BRIO, je dois mettre à jour les deux à la main à chaque changement..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="main">Y a-t-il des informations que vous devez ressaisir manuellement dans BRIO alors qu'elles existent déjà ailleurs (e-mail, Drive, formulaire) ?</label>
+      <textarea id="q_brio_resaisie" placeholder="ex. je recopie les coordonnées du client depuis le Drive, je retape les infos du formulaire de pré-diagnostic..."></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step-no">Étape 4</div>
+    <h2>Le point de vue du client</h2>
+    <p class="hint">Ce que vous observez concrètement sur le terrain.</p>
+
+    <div class="field">
+      <label class="main">Quelles sont les questions ou difficultés les plus fréquentes exprimées par vos clients ?</label>
+      <textarea id="q_difficultes_client" placeholder="ex. ne comprend pas les exclusions, ne sait pas quels documents préparer, ne sait pas comment nous joindre rapidement..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="main">Quels documents demandez-vous le plus souvent aux clients, et comment vous les transmettent-ils aujourd'hui ?</label>
+      <textarea id="q_documents" placeholder="ex. carte d'identité, attestation, photos de dégâts — reçus par e-mail, en main propre, par courrier..."></textarea>
+    </div>
+
+    <div class="field dept-only" data-dept="Sinistres">
+      <label class="main">Spécifique Sinistres — comment se déroule aujourd'hui la déclaration et le suivi d'un sinistre ?</label>
+      <textarea id="q_sinistres" placeholder="ex. canal de déclaration, délai moyen de traitement, points de blocage avec les assureurs, communication avec le client pendant l'instruction..."></textarea>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="ghost" id="btnReset" type="button">Effacer mes réponses</button>
+    <button class="primary" id="btnGenerate" type="button">Envoyer mes réponses par e-mail →</button>
+  </div>
+  <div class="draft-pill" id="draftPill"></div>
+</div>
+
+<div class="wrap" id="summaryView">
+  <div class="summary-box">
+    <h2>Merci — voici votre synthèse</h2>
+    <p style="font-family:Helvetica,Arial,sans-serif;font-size:13.5px;color:#cdd8e4;">
+      Vérifiez le texte ci-dessous puis cliquez sur "Envoyer mes réponses par e-mail" — il part directement, pas besoin de l'envoyer vous-même.
+    </p>
+    <textarea id="summaryText" readonly></textarea>
+    <div class="actions" style="justify-content:flex-start;">
+      <button class="primary" id="btnSend" type="button">Envoyer mes réponses par e-mail</button>
+      <button class="ghost" id="btnCopy" type="button">Copier le texte</button>
+      <button class="ghost" id="btnEdit" type="button">← Revenir modifier</button>
+    </div>
+    <span class="copied-msg" id="copiedMsg">✓ Copié dans le presse-papiers</span>
+    <span class="copied-msg" id="sentMsg" role="status" aria-live="polite" style="color:#8fd19e;">✓ Réponses envoyées — merci !</span>
+    <span class="copied-msg" id="sendErrMsg" role="alert" style="color:#e0a3a3;">⚠ L'envoi a échoué — utilisez "Copier le texte" et collez-le dans un e-mail à Sylvie ou Rachid.</span>
+    <div class="note">
+      Ce questionnaire ne sauvegarde vos réponses que dans votre propre navigateur (pour vous permettre d'y revenir). Au clic sur "Envoyer", la synthèse part par e-mail à l'équipe projet.
+    </div>
+  </div>
+</div>
+
+<footer class="sig">Soyer &amp; Mamet &amp; You — Beside you since 1899 — Projet de digitalisation</footer>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/submission.js"></script>
+<script>
+(function(){
+  var fields = ["q_nom","q_departement","q_fonction","q_anciennete","q_volume","q_produits",
+    "q_etapes","q_repetitif","q_erreurs","q_flux_document","q_flux_relais","q_flux_absence",
+    "q_brio_fonctions","q_brio_facilite_pourquoi","q_brio_parallele","q_brio_resaisie",
+    "q_difficultes_client","q_documents","q_sinistres"];
+  var groups = ["q_clients","q_outils","q_flux_suivi","q_brio_facilite","q_brio_moment"];
+  var STORAGE_KEY = "sm_digitalisation_questionnaire_v1";
+
+  function safeGet(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }catch(e){ return {}; }
+  }
+  function safeSet(data){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }catch(e){}
+  }
+
+  // Choice chips toggle
+  document.querySelectorAll(".choice").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chip.classList.toggle("on");
+      var cb = chip.querySelector("input");
+      cb.checked = chip.classList.contains("on");
+      saveDraft();
+    });
+  });
+
+  // Department-conditional field
+  var deptSelect = document.getElementById("q_departement");
+  function updateDeptVisibility(){
+    var val = deptSelect.value;
+    document.querySelectorAll(".dept-only").forEach(function(el){
+      if(el.getAttribute("data-dept") === val){
+        el.classList.add("show");
+      } else {
+        el.classList.remove("show");
+      }
+    });
+  }
+  deptSelect.addEventListener("change", function(){ updateDeptVisibility(); saveDraft(); });
+
+  function collectGroup(name){
+    var out = [];
+    document.querySelectorAll('[data-group="'+name+'"] input:checked').forEach(function(cb){
+      out.push(cb.value);
+    });
+    return out;
+  }
+
+  function saveDraft(){
+    var data = {};
+    fields.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) data[id] = el.value;
+    });
+    groups.forEach(function(g){ data[g] = collectGroup(g); });
+    safeSet(data);
+    updateProgress();
+    var pill = document.getElementById("draftPill");
+    pill.textContent = "Brouillon enregistré dans ce navigateur à " + new Date().toLocaleTimeString("fr-BE");
+  }
+
+  function loadDraft(){
+    var data = safeGet();
+    fields.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && data[id] !== undefined) el.value = data[id];
+    });
+    groups.forEach(function(g){
+      if(data[g]){
+        data[g].forEach(function(val){
+          var input = document.querySelector('[data-group="'+g+'"] input[value="'+CSS.escape(val)+'"]');
+          if(input){ input.checked = true; input.closest(".choice").classList.add("on"); }
+        });
+      }
+    });
+    updateDeptVisibility();
+    updateProgress();
+  }
+
+  fields.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("input", saveDraft);
+    if(el) el.addEventListener("change", saveDraft);
+  });
+
+  function updateProgress(){
+    var total = fields.length + groups.length;
+    var filled = 0;
+    fields.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.value && el.value.trim() !== "") filled++;
+    });
+    groups.forEach(function(g){ if(collectGroup(g).length > 0) filled++; });
+    var pct = Math.round((filled/total)*100);
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressLabel").textContent = pct + " % complété";
+  }
+
+  document.getElementById("btnReset").addEventListener("click", function(){
+    fields.forEach(function(id){ var el = document.getElementById(id); if(el) el.value=""; });
+    document.querySelectorAll(".choice.on").forEach(function(c){
+      c.classList.remove("on"); c.querySelector("input").checked = false;
+    });
+    updateDeptVisibility();
+    safeSet({});
+    updateProgress();
+    document.getElementById("draftPill").textContent = "Réponses effacées.";
+  });
+
+  function val(id){
+    var el = document.getElementById(id);
+    return el && el.value.trim() ? el.value.trim() : "—";
+  }
+
+  function buildSummary(){
+    var lines = [];
+    lines.push("QUESTIONNAIRE DE DIGITALISATION — SOYER & MAMET & YOU");
+    lines.push("Rempli le " + new Date().toLocaleString("fr-BE"));
+    lines.push("");
+    lines.push("1. VOUS ET VOTRE RÔLE");
+    lines.push("Nom : " + val("q_nom"));
+    lines.push("Département : " + val("q_departement"));
+    lines.push("Fonction : " + val("q_fonction"));
+    lines.push("Ancienneté : " + val("q_anciennete"));
+    lines.push("");
+    lines.push("2. CLIENTS ET DOSSIERS");
+    lines.push("Types de clients : " + (collectGroup("q_clients").join(", ") || "—"));
+    lines.push("Volume mensuel : " + val("q_volume"));
+    lines.push("Produits / risques traités : " + val("q_produits"));
+    lines.push("");
+    lines.push("3. FAÇON DE TRAVAILLER");
+    lines.push("Outils utilisés : " + (collectGroup("q_outils").join(", ") || "—"));
+    lines.push("Étapes d'un dossier type : " + val("q_etapes"));
+    lines.push("Tâches répétitives / chronophages : " + val("q_repetitif"));
+    lines.push("Erreurs / oublis fréquents : " + val("q_erreurs"));
+    lines.push("Traitement d'un document reçu, étape par étape : " + val("q_flux_document"));
+    lines.push("Passage de relais entre personnes : " + val("q_flux_relais"));
+    lines.push("Suivi de l'état d'un dossier : " + (collectGroup("q_flux_suivi").join(", ") || "—"));
+    lines.push("Reprise d'un dossier en cas d'absence : " + val("q_flux_absence"));
+    lines.push("");
+    lines.push("3 BIS. BRIO — USAGE AU QUOTIDIEN");
+    lines.push("Fonctions BRIO les plus utilisées : " + val("q_brio_fonctions"));
+    lines.push("Interface BRIO facile à utiliser : " + (collectGroup("q_brio_facilite").join(", ") || "—"));
+    lines.push("Pourquoi : " + val("q_brio_facilite_pourquoi"));
+    lines.push("Moment d'encodage dans BRIO : " + (collectGroup("q_brio_moment").join(", ") || "—"));
+    lines.push("Travail en parallèle BRIO / autres outils : " + val("q_brio_parallele"));
+    lines.push("Ressaisie manuelle d'informations déjà existantes : " + val("q_brio_resaisie"));
+    lines.push("");
+    lines.push("4. POINT DE VUE CLIENT");
+    lines.push("Difficultés fréquentes des clients : " + val("q_difficultes_client"));
+    lines.push("Documents demandés et canal de transmission : " + val("q_documents"));
+    if(deptSelect.value === "Sinistres"){
+      lines.push("Déclaration et suivi des sinistres : " + val("q_sinistres"));
+    }
+    return lines.join("\n");
+  }
+
+  document.getElementById("btnGenerate").addEventListener("click", function(){
+    if(!document.getElementById("q_nom").value.trim() || !deptSelect.value){
+      alert_inline("Merci d'indiquer au minimum votre nom et votre département avant d'envoyer.");
+      return;
+    }
+    document.getElementById("summaryText").value = buildSummary();
+    document.getElementById("formView").classList.add("hide");
+    document.getElementById("summaryView").classList.add("show");
+    window.scrollTo({top:0, behavior:"smooth"});
+    QuestionnaireSubmission.reset();
+  });
+
+  function alert_inline(msg){
+    var pill = document.getElementById("draftPill");
+    pill.textContent = msg;
+    pill.style.color = "#b23b3b";
+  }
+
+  document.getElementById("btnEdit").addEventListener("click", function(){
+    document.getElementById("summaryView").classList.remove("show");
+    document.getElementById("formView").classList.remove("hide");
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  document.getElementById("btnCopy").addEventListener("click", function(){
+    var text = document.getElementById("summaryText").value;
+    var msg = document.getElementById("copiedMsg");
+    function showCopied(){
+      msg.classList.add("show");
+      setTimeout(function(){ msg.classList.remove("show"); }, 2500);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showCopied).catch(function(){
+        fallbackCopy(text, showCopied);
+      });
+    } else {
+      fallbackCopy(text, showCopied);
+    }
+  });
+
+  function fallbackCopy(text, cb){
+    var ta = document.getElementById("summaryText");
+    ta.focus();
+    ta.select();
+    try{ document.execCommand("copy"); cb(); }catch(e){}
+  }
+
+  function sendResponses(){
+    return QuestionnaireSubmission.send("equipe", fields, groups, document.getElementById("summaryText").value);
+  }
+
+  document.getElementById("btnSend").addEventListener("click", sendResponses);
+
+  loadDraft();
+})();
+</script>
+
+</body>
+</html>

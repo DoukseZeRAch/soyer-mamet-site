@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionnaire — Sylvie | Digitalisation Soyer & Mamet</title>
+<style>
+  :root{
+    --navy:#1b2a4a;
+    --navy-dark:#101b33;
+    --gold:#b8964f;
+    --bg:#f6f4ef;
+    --card:#ffffff;
+    --text:#232323;
+    --muted:#6b6f76;
+    --border:#e3e0d8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  header{
+    background:var(--navy);
+    color:#fff;
+    padding:28px 20px 24px;
+    text-align:center;
+  }
+  header h1{
+    margin:0 0 6px;
+    font-size:1.4rem;
+    font-weight:600;
+    letter-spacing:0.3px;
+  }
+  header p{
+    margin:0;
+    color:#cdd4e3;
+    font-size:0.92rem;
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:24px 16px 60px;
+  }
+  .progress-outer{
+    background:#dfe1e6;
+    border-radius:20px;
+    height:8px;
+    overflow:hidden;
+    margin:0 auto 28px;
+    max-width:720px;
+  }
+  .progress-inner{
+    background:var(--gold);
+    height:100%;
+    width:16%;
+    transition:width .3s ease;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:26px 24px;
+    margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card h2{
+    margin:0 0 4px;
+    font-size:1.1rem;
+    color:var(--navy);
+  }
+  .card .sub{
+    margin:0 0 20px;
+    color:var(--muted);
+    font-size:0.88rem;
+  }
+  .field{margin-bottom:18px;}
+  .field:last-child{margin-bottom:0;}
+  label.q{
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+    font-size:0.95rem;
+    color:var(--text);
+  }
+  label.hint{
+    display:block;
+    font-weight:400;
+    color:var(--muted);
+    font-size:0.82rem;
+    margin:-4px 0 8px;
+  }
+  input[type="text"], input[type="email"], textarea, select{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:0.95rem;
+    font-family:inherit;
+    background:#fff;
+    color:var(--text);
+  }
+  textarea{min-height:80px; resize:vertical;}
+  input:focus, textarea:focus, select:focus{
+    outline:none;
+    border-color:var(--navy);
+    box-shadow:0 0 0 3px rgba(27,42,74,0.1);
+  }
+  .choice-group{display:flex; flex-wrap:wrap; gap:8px;}
+  .choice-group label{
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:9px 14px;
+    font-size:0.9rem;
+    cursor:pointer;
+    background:#fff;
+    transition:all .15s ease;
+  }
+  .choice-group input{display:none;}
+  .choice-group input:checked + span{color:var(--navy); font-weight:600;}
+  .choice-group label:has(input:checked){
+    border-color:var(--navy);
+    background:#eef1f7;
+  }
+  .checkbox-group{display:flex; flex-wrap:wrap; gap:8px;}
+  .checkbox-group label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:9px 14px;
+    font-size:0.9rem;
+    cursor:pointer;
+    background:#fff;
+  }
+  .checkbox-group label:has(input:checked){
+    border-color:var(--navy);
+    background:#eef1f7;
+  }
+  .checkbox-group input{width:auto; margin:0;}
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:8px;
+  }
+  button{
+    font-family:inherit;
+    font-size:0.95rem;
+    font-weight:600;
+    padding:12px 22px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .btn-primary{
+    background:var(--navy);
+    color:#fff;
+  }
+  .btn-primary:hover{background:var(--navy-dark);}
+  .btn-secondary{
+    background:#fff;
+    color:var(--navy);
+    border:1px solid var(--border);
+  }
+  .btn-secondary:hover{background:#f0f0ee;}
+  .btn-ghost{
+    background:none;
+    color:var(--muted);
+    border:none;
+    font-weight:400;
+    text-decoration:underline;
+    padding:4px;
+  }
+  .step{display:none;}
+  .step.active{display:block;}
+  .note-box{
+    background:#faf7ef;
+    border:1px solid #e9dfc7;
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:0.86rem;
+    color:#5c4d2a;
+    margin-bottom:20px;
+  }
+  .badge{
+    display:inline-block;
+    background:var(--gold);
+    color:#fff;
+    font-size:0.72rem;
+    font-weight:700;
+    padding:3px 9px;
+    border-radius:20px;
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  #summaryBox{
+    white-space:pre-wrap;
+    background:#f9f8f5;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:16px;
+    font-size:0.86rem;
+    font-family:ui-monospace,Consolas,monospace;
+    max-height:420px;
+    overflow-y:auto;
+    color:#333;
+  }
+  .copied-msg{
+    color:#2a7a4a;
+    font-size:0.85rem;
+    font-weight:600;
+    margin-top:8px;
+    display:none;
+  }
+  .step-counter{
+    text-align:center;
+    color:var(--muted);
+    font-size:0.82rem;
+    margin-bottom:14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Digitalisation du cabinet — Questionnaire Sylvie</h1>
+  <p>Vue d'ensemble et accès transversal aux documents du cabinet</p>
+</header>
+
+<div class="wrap">
+  <div class="progress-outer"><div class="progress-inner" id="progressBar"></div></div>
+  <div class="step-counter" id="stepCounter">Étape 1 sur 5</div>
+
+  <form id="quizForm" onsubmit="return false;">
+
+    <!-- STEP 1 -->
+    <div class="step active" data-step="1">
+      <div class="card">
+        <span class="badge">Pour commencer</span>
+        <h2>Ton rôle au quotidien</h2>
+        <p class="sub">Tu interviens un peu partout dans le cabinet — on veut comprendre ce que ça recouvre vraiment.</p>
+
+        <div class="field">
+          <label class="q" for="q_nom">Prénom</label>
+          <input type="text" id="q_nom" value="Sylvie">
+        </div>
+
+        <div class="field">
+          <label class="q">Comment décrirais-tu ton rôle au quotidien, concrètement ?</label>
+          <label class="hint">"Un peu tout" — c'est justement ça qu'on veut détailler : quelles tâches, pour quels départements, à quelle fréquence.</label>
+          <textarea id="q_role_quotidien" placeholder="ex: je gère les relances clients, je suis le point de contact avec Portima, je m'occupe de la comptabilité fournisseurs, je centralise les documents..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="q">Avec quels départements es-tu en contact le plus souvent ?</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="q_departements" value="Direction"><span>Direction</span></label>
+            <label><input type="checkbox" name="q_departements" value="IARD"><span>IARD</span></label>
+            <label><input type="checkbox" name="q_departements" value="Vie & Crédits"><span>Vie & Crédits</span></label>
+            <label><input type="checkbox" name="q_departements" value="Sinistres"><span>Sinistres</span></label>
+            <label><input type="checkbox" name="q_departements" value="Commerciaux"><span>Commerciaux</span></label>
+            <label><input type="checkbox" name="q_departements" value="Support & Finance"><span>Support & Finance</span></label>
+            <label><input type="checkbox" name="q_departements" value="Accueil"><span>Accueil</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <span></span>
+        <button type="button" class="btn-primary" onclick="nextStep(1)">Suivant</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" data-step="2">
+      <div class="card">
+        <span class="badge">Vue d'ensemble</span>
+        <h2>Les outils et où vivent les données</h2>
+        <p class="sub">Toi qui as accès à (presque) tout, tu es la mieux placée pour dresser la carte réelle.</p>
+
+        <div class="field">
+          <label class="q">Quels outils utilises-tu toi-même au quotidien ?</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="q_outils" value="BRIO"><span>BRIO</span></label>
+            <label><input type="checkbox" name="q_outils" value="Google Drive"><span>Google Drive</span></label>
+            <label><input type="checkbox" name="q_outils" value="Email"><span>Email / Outlook</span></label>
+            <label><input type="checkbox" name="q_outils" value="Excel"><span>Excel / tableurs</span></label>
+            <label><input type="checkbox" name="q_outils" value="Comptabilite"><span>Logiciel compta</span></label>
+            <label><input type="checkbox" name="q_outils" value="Autre"><span>Autre</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="q">Si "Autre", lequel / lesquels ?</label>
+          <input type="text" id="q_outils_autre">
+        </div>
+
+        <div class="field">
+          <label class="q">Où sont stockés les documents contractuels des clients aujourd'hui ?</label>
+          <label class="hint">On sait qu'une partie se trouve sur un Google Drive lié à une personne de contact — est-ce la source complète, ou y a-t-il d'autres emplacements (BRIO, postes individuels, papier) ?</label>
+          <textarea id="q_stockage_contrats" placeholder="ex: la majorité sur le Drive de X, certains dossiers anciens encore en papier à l'accueil, les sinistres en cours dans BRIO..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="q">Y a-t-il d'autres sources de documents ou de données qu'on ne connaît pas encore (dossiers partagés, boîtes mail communes, outils annexes) ?</label>
+          <textarea id="q_autres_sources"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="q">Qui a accès à quoi, aujourd'hui ? Y a-t-il des règles ou c'est plus informel ?</label>
+          <textarea id="q_droits_acces" placeholder="ex: tout le monde a accès au Drive, seule la direction voit la compta, BRIO est individualisé par utilisateur..."></textarea>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-secondary" onclick="prevStep(2)">Précédent</button>
+        <button type="button" class="btn-primary" onclick="nextStep(2)">Suivant</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" data-step="3">
+      <div class="card">
+        <span class="badge">Mise à jour des contrats</span>
+        <h2>Comment les documents sont tenus à jour</h2>
+        <p class="sub">Point important pour la suite du projet : savoir comment une mise à jour (nouvelles conditions générales, avenant) arrive jusqu'au dossier client.</p>
+
+        <div class="field">
+          <label class="q">Quand une compagnie modifie ses conditions générales ou envoie un avenant, comment ça arrive chez vous ?</label>
+          <textarea id="q_maj_arrivee" placeholder="ex: par email de la compagnie, via le portail compagnie, par courrier papier, via BRIO..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="q">Qui est responsable de mettre à jour le dossier client (Drive, BRIO, papier) une fois l'info reçue ?</label>
+          <textarea id="q_maj_responsable"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="q">À quelle fréquence ce genre de mise à jour arrive-t-il ?</label>
+          <div class="choice-group">
+            <label><input type="radio" name="q_maj_frequence" value="Tres regulier"><span>Très régulier (chaque semaine)</span></label>
+            <label><input type="radio" name="q_maj_frequence" value="Ponctuel"><span>Ponctuel (quelques fois par mois)</span></label>
+            <label><input type="radio" name="q_maj_frequence" value="Rare"><span>Rare</span></label>
+            <label><input type="radio" name="q_maj_frequence" value="Je ne sais pas"><span>Je ne sais pas</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="q">Y a-t-il un suivi des versions (ex: sait-on toujours si le document dans le dossier est bien la dernière version) ?</label>
+          <div class="choice-group">
+            <label><input type="radio" name="q_maj_versioning" value="Oui, systematique"><span>Oui, systématique</span></label>
+            <label><input type="radio" name="q_maj_versioning" value="Parfois"><span>Parfois</span></label>
+            <label><input type="radio" name="q_maj_versioning" value="Non"><span>Non, pas vraiment</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="q">Est-il déjà arrivé qu'un document périmé soit utilisé par erreur (ancienne version de CG, contrat expiré) ?</label>
+          <textarea id="q_maj_erreur" placeholder="Si oui, dans quel contexte ?"></textarea>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-secondary" onclick="prevStep(3)">Précédent</button>
+        <button type="button" class="btn-primary" onclick="nextStep(3)">Suivant</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step" data-step="4">
+      <div class="card">
+        <span class="badge">Vue transversale</span>
+        <h2>Les frictions entre départements</h2>
+        <p class="sub">Vu ta position centrale, tu vois probablement des choses qui échappent à chaque département pris isolément.</p>
+
+        <div class="field">
+          <label class="q">Quels sont les points de friction ou de perte d'information que tu observes entre départements ?</label>
+          <textarea id="q_frictions" placeholder="ex: une info donnée au client par le commercial n'arrive pas toujours au département sinistres..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="q">Quelles informations sont souvent redemandées plusieurs fois au client ou en interne ?</label>
+          <textarea id="q_redemandes"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="q">S'il y avait une seule chose à améliorer dans la circulation de l'information au cabinet, ce serait quoi ?</label>
+          <textarea id="q_une_chose"></textarea>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-secondary" onclick="prevStep(4)">Précédent</button>
+        <button type="button" class="btn-primary" onclick="nextStep(4)">Suivant</button>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step" data-step="5">
+      <div class="card">
+        <span class="badge">Pour conclure</span>
+        <h2>Priorités et mot de la fin</h2>
+
+        <div class="field">
+          <label class="q">Si tu devais choisir trois priorités pour les trois prochains mois, ce serait lesquelles ?</label>
+          <textarea id="q_priorites_3mois"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="q">Autre chose à signaler, qu'on n'a pas abordé ?</label>
+          <textarea id="q_autre_chose"></textarea>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-secondary" onclick="prevStep(5)">Précédent</button>
+        <button type="button" class="btn-primary" onclick="showSummary()">Envoyer mes réponses par e-mail →</button>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="step" data-step="6">
+      <div class="card">
+        <span class="badge">Terminé</span>
+        <h2>Voici ton r?sum?</h2>
+        <p class="sub">Vérifie le résumé ci-dessous puis clique sur "Envoyer mes réponses par e-mail" — il part directement.</p>
+        <div class="note-box">Les réponses restent aussi enregistrées automatiquement dans ce navigateur tant que tu ne vides pas le cache.</div>
+        <div id="summaryBox"></div>
+        <div class="nav-row" style="margin-top:14px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" onclick="prevStep(6)">Revenir en arrière</button>
+          <button type="button" class="btn-primary" id="btnSend" onclick="sendSummary()">Envoyer mes réponses par e-mail</button>
+          <button type="button" class="btn-secondary" onclick="copySummary()">Copier le résumé</button>
+        </div>
+        <div class="copied-msg" id="copiedMsg">Copié dans le presse-papiers ✓</div>
+        <div class="copied-msg" id="sentMsg" role="status" aria-live="polite" style="color:#2a7a4a;">Réponses envoyées — merci ✓</div>
+        <div class="copied-msg" id="sendErrMsg" role="alert" style="color:#b23b3b;">L'envoi a échoué — utilise "Copier le résumé" et colle-le dans un e-mail.</div>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/submission.js"></script>
+<script>
+var totalSteps = 5;
+var fields = [
+  "q_nom","q_role_quotidien",
+  "q_outils_autre","q_stockage_contrats","q_autres_sources","q_droits_acces",
+  "q_maj_arrivee","q_maj_responsable","q_maj_erreur",
+  "q_frictions","q_redemandes","q_une_chose",
+  "q_priorites_3mois","q_autre_chose"
+];
+var groups = ["q_departements","q_outils","q_maj_frequence","q_maj_versioning"];
+
+function saveDraft(){
+  var data = {};
+  fields.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) data[id] = el.value;
+  });
+  groups.forEach(function(name){
+    var els = document.querySelectorAll('[name="'+name+'"]');
+    var vals = [];
+    els.forEach(function(el){ if(el.checked) vals.push(el.value); });
+    data[name] = vals;
+  });
+  try{ localStorage.setItem("sylvie_questionnaire_draft", JSON.stringify(data)); }catch(e){}
+}
+
+function loadDraft(){
+  var raw;
+  try{ raw = localStorage.getItem("sylvie_questionnaire_draft"); }catch(e){ return; }
+  if(!raw) return;
+  var data;
+  try{ data = JSON.parse(raw); }catch(e){ return; }
+  fields.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && data[id] !== undefined) el.value = data[id];
+  });
+  groups.forEach(function(name){
+    var vals = data[name] || [];
+    var els = document.querySelectorAll('[name="'+name+'"]');
+    els.forEach(function(el){ if(vals.indexOf(el.value) !== -1) el.checked = true; });
+  });
+}
+
+document.addEventListener("input", saveDraft);
+document.addEventListener("change", saveDraft);
+
+var currentStep = 1;
+function updateProgress(){
+  var pct = (currentStep / (totalSteps+1)) * 100;
+  document.getElementById("progressBar").style.width = pct + "%";
+  var counterEl = document.getElementById("stepCounter");
+  if(currentStep <= totalSteps){
+    counterEl.textContent = "Étape " + currentStep + " sur " + totalSteps;
+  } else {
+    counterEl.textContent = "Terminé";
+  }
+}
+
+function showStep(n){
+  document.querySelectorAll(".step").forEach(function(s){ s.classList.remove("active"); });
+  document.querySelector('.step[data-step="'+n+'"]').classList.add("active");
+  currentStep = n;
+  updateProgress();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function nextStep(from){ showStep(from+1); }
+function prevStep(from){ showStep(from-1); }
+
+function labelFor(id){
+  var map = {
+    q_nom:"Prénom",
+    q_role_quotidien:"Rôle au quotidien",
+    q_outils_autre:"Autres outils",
+    q_stockage_contrats:"Stockage des contrats",
+    q_autres_sources:"Autres sources de documents/données",
+    q_droits_acces:"Droits d'accès",
+    q_maj_arrivee:"Comment arrivent les mises à jour",
+    q_maj_responsable:"Responsable de la mise à jour",
+    q_maj_erreur:"Cas de document périmé utilisé par erreur",
+    q_frictions:"Frictions entre départements",
+    q_redemandes:"Informations souvent redemandées",
+    q_une_chose:"Une chose à améliorer en priorité",
+    q_priorites_3mois:"Trois priorités à 3 mois",
+    q_autre_chose:"Autre chose à signaler"
+  };
+  return map[id] || id;
+}
+var groupLabels = {
+  q_departements:"Départements en contact",
+  q_outils:"Outils utilisés au quotidien",
+  q_maj_frequence:"Fréquence des mises à jour",
+  q_maj_versioning:"Suivi des versions"
+};
+
+function buildSummary(){
+  var lines = [];
+  lines.push("QUESTIONNAIRE SYLVIE — DIGITALISATION SOYER & MAMET");
+  lines.push("====================================================");
+  lines.push("");
+  lines.push("1. RÔLE AU QUOTIDIEN");
+  lines.push("---------------------");
+  ["q_nom","q_role_quotidien"].forEach(function(id){
+    var el = document.getElementById(id);
+    lines.push(labelFor(id) + " : " + (el && el.value ? el.value : "(non renseigné)"));
+  });
+  var dep = Array.from(document.querySelectorAll('[name="q_departements"]:checked')).map(function(e){return e.value;});
+  lines.push(groupLabels.q_departements + " : " + (dep.length ? dep.join(", ") : "(non renseigné)"));
+
+  lines.push("");
+  lines.push("2. OUTILS ET DONNÉES");
+  lines.push("---------------------");
+  var outils = Array.from(document.querySelectorAll('[name="q_outils"]:checked')).map(function(e){return e.value;});
+  lines.push(groupLabels.q_outils + " : " + (outils.length ? outils.join(", ") : "(non renseigné)"));
+  ["q_outils_autre","q_stockage_contrats","q_autres_sources","q_droits_acces"].forEach(function(id){
+    var el = document.getElementById(id);
+    lines.push(labelFor(id) + " : " + (el && el.value ? el.value : "(non renseigné)"));
+  });
+
+  lines.push("");
+  lines.push("3. MISE À JOUR DES CONTRATS");
+  lines.push("-----------------------------");
+  ["q_maj_arrivee","q_maj_responsable"].forEach(function(id){
+    var el = document.getElementById(id);
+    lines.push(labelFor(id) + " : " + (el && el.value ? el.value : "(non renseigné)"));
+  });
+  var freq = document.querySelector('[name="q_maj_frequence"]:checked');
+  lines.push(groupLabels.q_maj_frequence + " : " + (freq ? freq.value : "(non renseigné)"));
+  var vers = document.querySelector('[name="q_maj_versioning"]:checked');
+  lines.push(groupLabels.q_maj_versioning + " : " + (vers ? vers.value : "(non renseigné)"));
+  var errEl = document.getElementById("q_maj_erreur");
+  lines.push(labelFor("q_maj_erreur") + " : " + (errEl && errEl.value ? errEl.value : "(non renseigné)"));
+
+  lines.push("");
+  lines.push("4. VUE TRANSVERSALE");
+  lines.push("---------------------");
+  ["q_frictions","q_redemandes","q_une_chose"].forEach(function(id){
+    var el = document.getElementById(id);
+    lines.push(labelFor(id) + " : " + (el && el.value ? el.value : "(non renseigné)"));
+  });
+
+  lines.push("");
+  lines.push("5. PRIORITÉS");
+  lines.push("-------------");
+  ["q_priorites_3mois","q_autre_chose"].forEach(function(id){
+    var el = document.getElementById(id);
+    lines.push(labelFor(id) + " : " + (el && el.value ? el.value : "(non renseigné)"));
+  });
+
+  return lines.join("\n");
+}
+
+function showSummary(){
+  document.getElementById("summaryBox").textContent = buildSummary();
+  showStep(6);
+  QuestionnaireSubmission.reset();
+}
+
+function copySummary(){
+  var text = document.getElementById("summaryBox").textContent;
+  navigator.clipboard.writeText(text).then(function(){
+    document.getElementById("copiedMsg").style.display = "block";
+    setTimeout(function(){ document.getElementById("copiedMsg").style.display = "none"; }, 3000);
+  }).catch(function(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    document.getElementById("copiedMsg").style.display = "block";
+    setTimeout(function(){ document.getElementById("copiedMsg").style.display = "none"; }, 3000);
+  });
+}
+
+function sendSummary(){
+  return QuestionnaireSubmission.send("sylvie", fields, groups, document.getElementById("summaryBox").textContent);
+}
+
+loadDraft();
+updateProgress();
+</script>
+
+</body>
+</html>

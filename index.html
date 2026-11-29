@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soyer & Mamet & You — Questionnaires digitalisation</title>
+<style>
+  :root{
+    --navy:#0f2742;
+    --navy-light:#1c3a5e;
+    --gold:#b08d3f;
+    --gold-light:#d8bf86;
+    --cream:#faf7f1;
+    --ink:#20242b;
+    --muted:#6b7280;
+    --line:#e3dfd5;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Georgia","Iowan Old Style",serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  header.hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);
+    color:#fff;
+    padding:56px 24px 48px;
+    text-align:center;
+  }
+  header.hero .brand{
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin-bottom:10px;
+    font-family:Helvetica,Arial,sans-serif;
+  }
+  header.hero h1{
+    font-size:30px;
+    margin:0 0 12px;
+    font-weight:400;
+  }
+  header.hero p{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:15px;
+    color:#d9e2ec;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:40px 24px 80px;
+    flex:1;
+  }
+  .cards{
+    display:grid;
+    gap:20px;
+    grid-template-columns:1fr;
+  }
+  @media (min-width:620px){
+    .cards{grid-template-columns:1fr 1fr;}
+  }
+  a.card{
+    display:block;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:28px 26px;
+    text-decoration:none;
+    color:var(--ink);
+    box-shadow:0 1px 3px rgba(15,39,66,.05);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  a.card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 16px rgba(15,39,66,.1);
+    border-color:var(--gold);
+  }
+  a.card .tag{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+    display:block;
+    margin-bottom:8px;
+  }
+  a.card h2{
+    font-size:19px;
+    margin:0 0 8px;
+    color:var(--navy);
+    font-weight:600;
+  }
+  a.card p{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:13.5px;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+  a.card .go{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:13px;
+    font-weight:600;
+    color:var(--navy);
+  }
+  footer.sig{
+    text-align:center;
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:12px;
+    color:var(--muted);
+    padding:24px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">Soyer &amp; Mamet &amp; You — depuis 1899</div>
+  <h1>Questionnaires de digitalisation</h1>
+  <p>Deux courts questionnaires pour nous aider à comprendre, de l'intérieur, comment le cabinet fonctionne aujourd'hui.</p>
+</header>
+
+<div class="wrap">
+  <div class="cards">
+    <a class="card" href="equipe/">
+      <span class="tag">Équipe</span>
+      <h2>Questionnaire de l'équipe</h2>
+      <p>Pour chaque membre du cabinet, selon son département : clients, façon de travailler, usage de BRIO, point de vue client.</p>
+      <span class="go">Commencer →</span>
+    </a>
+    <a class="card" href="sylvie/">
+      <span class="tag">Vue d'ensemble</span>
+      <h2>Questionnaire Sylvie</h2>
+      <p>Vue transversale : accès aux documents, gestion de BRIO, flux entre départements et priorités.</p>
+      <span class="go">Commencer →</span>
+    </a>
+  </div>
+</div>
+
+<footer class="sig">Soyer &amp; Mamet &amp; You — Beside you since 1899 — Projet de digitalisation</footer>
+
+</body>
+</html>
