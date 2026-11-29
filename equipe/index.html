@@ -140,6 +140,10 @@
   textarea{resize:vertical;min-height:70px;}
   .choices{display:flex;flex-wrap:wrap;gap:8px;}
   .choice{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    min-height:44px;
     font-family:Helvetica,Arial,sans-serif;
     font-size:13px;
     border:1px solid var(--line);
@@ -150,7 +154,11 @@
     user-select:none;
     transition:all .15s ease;
   }
-  .choice input{display:none;}
+  .choice input{
+    width:16px;height:16px;margin:0;flex-shrink:0;
+    accent-color:var(--gold);cursor:pointer;
+  }
+  .choice:focus-within{outline:3px solid var(--gold);outline-offset:3px;}
   .choice.on{
     background:var(--navy);
     border-color:var(--navy);
@@ -536,12 +544,11 @@
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }catch(e){}
   }
 
-  // Choice chips toggle
+  // Let the checkbox handle label clicks and keyboard activation natively.
   document.querySelectorAll(".choice").forEach(function(chip){
-    chip.addEventListener("click", function(){
-      chip.classList.toggle("on");
-      var cb = chip.querySelector("input");
-      cb.checked = chip.classList.contains("on");
+    var input = chip.querySelector("input");
+    input.addEventListener("change", function(){
+      chip.classList.toggle("on", input.checked);
       saveDraft();
     });
   });
