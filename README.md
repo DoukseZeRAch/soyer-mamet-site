@@ -7,7 +7,7 @@ Les brouillons restent dans le navigateur. L'envoi explicite enregistre une lign
 
 Le [dépôt GitHub](https://github.com/DoukseZeRAch/soyer-mamet-site) est créé et le [site GitHub Pages](https://douksezerach.github.io/soyer-mamet-site/) est publié.
 
-**La réception reste inactive tant que `assets/config.js` ne contient pas une URL de déploiement Google Apps Script valide.** Il reste à suivre l'étape 1 ci-dessous pour autoriser Google et activer Google Sheets et, si souhaité, les notifications mail. L'étape 2 explique comment reproduire la publication sur un autre dépôt.
+L'URL Google Apps Script est configurée dans `assets/config.js`. La réception a été vérifiée le 30 novembre 2026 avec un envoi technique pour chacun des deux questionnaires. Les réponses sont enregistrées dans les onglets Équipe et Sylvie du tableau privé configuré côté Google. Les instructions ci-dessous permettent de reproduire ou modifier cette installation.
 
 ## 1. Activer la réception Google Sheets et mail
 
