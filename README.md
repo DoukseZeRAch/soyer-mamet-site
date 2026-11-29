@@ -5,7 +5,9 @@ Les brouillons restent dans le navigateur. L'envoi explicite enregistre une lign
 
 ## État de la configuration
 
-Le site et le service de réception sont préparés. **La réception reste inactive tant que `assets/config.js` ne contient pas une URL de déploiement Google Apps Script valide.** Le dépôt distant et GitHub Pages doivent également être activés.
+Le [dépôt GitHub](https://github.com/DoukseZeRAch/soyer-mamet-site) est créé et le [site GitHub Pages](https://douksezerach.github.io/soyer-mamet-site/) est publié.
+
+**La réception reste inactive tant que `assets/config.js` ne contient pas une URL de déploiement Google Apps Script valide.** Il reste à suivre l'étape 1 ci-dessous pour autoriser Google et activer Google Sheets et, si souhaité, les notifications mail. L'étape 2 explique comment reproduire la publication sur un autre dépôt.
 
 ## 1. Activer la réception Google Sheets et mail
 
