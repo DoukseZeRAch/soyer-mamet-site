@@ -1,6 +1,6 @@
 # Questionnaires Soyer & Mamet
 
-Site statique destiné à GitHub Pages, avec deux questionnaires : `equipe/` et `sylvie/`.
+Site statique destiné à GitHub Pages, avec deux questionnaires (`equipe/` et `sylvie/`) et un dossier d’offre confidentiel (`offre/`).
 Les brouillons restent dans le navigateur. L'envoi explicite enregistre une ligne dans un Google Sheet privé et peut envoyer une notification mail contenant le résumé.
 
 ## État de la configuration
@@ -40,6 +40,7 @@ Le service accepte les réponses anonymes à une URL publique : il valide la str
    - Accueil : `https://douksezerach.github.io/soyer-mamet-site/`
    - Équipe : `https://douksezerach.github.io/soyer-mamet-site/equipe/`
    - Sylvie : `https://douksezerach.github.io/soyer-mamet-site/sylvie/`
+   - Offre : `https://douksezerach.github.io/soyer-mamet-site/offre/`
 
 Ces adresses ne deviennent actives qu'après un déploiement réussi. Le workflow ne publie que les fichiers du site, pas les tests ni le code Google Apps Script.
 
